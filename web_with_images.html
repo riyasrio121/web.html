@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website - Products</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fb;
+            color: #263247;
+        }
+
+
+        .store-banner {
+            height: 230px;
+            background: #243b6b;
+        }
+
+        .store-banner-img {
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(.48);
+        }
+
+        .store-banner-text {
+            position: absolute;
+            left: 32px;
+            top: 50%;
+            transform: translateY(-50%);
+            max-width: 520px;
+        }
+
+        @media (max-width: 575px) {
+            .store-banner { height: 190px; }
+            .store-banner-text { left: 18px; right: 18px; }
+            .store-banner-text h2 { font-size: 1.35rem; }
+            .store-banner-text p { font-size: .85rem; }
+        }
+
+        .navbar {
+            background-color: #243b6b;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: .3px;
+        }
+
+        .brand-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            margin-right: 8px;
+            border-radius: 10px;
+            color: #243b6b;
+            background: #fff;
+        }
+
+        .nav-link {
+            color: #e9efff !important;
+        }
+
+        .nav-link:hover {
+            color: #ffd166 !important;
+        }
+
+        .page-heading {
+            font-weight: 700;
+            color: #243b6b;
+        }
+
+        .list-group-item {
+            border-color: #e7ebf3;
+            padding: 12px 14px;
+        }
+
+        .list-group-item i {
+            color: #526fc4;
+            margin-right: 9px;
+        }
+
+        .product-card {
+            height: 100%;
+            overflow: hidden;
+            border: 1px solid #e7ebf3;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 4px 14px rgba(31, 48, 80, .06);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(31, 48, 80, .12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            background: #eef1f7;
+        }
+
+        .product-card .card-body {
+            padding: 17px;
+        }
+
+        .product-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .price {
+            color: #243b6b;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .btn-cart {
+            background: #526fc4;
+            border-color: #526fc4;
+            color: #fff;
+        }
+
+        .btn-cart:hover {
+            background: #405aa8;
+            border-color: #405aa8;
+            color: #fff;
+        }
+
+        .btn-buy {
+            background: #eaf5ef;
+            border-color: #d5eadc;
+            color: #247448;
+        }
+
+        .btn-buy:hover {
+            background: #d8eee1;
+            color: #195b37;
+        }
+
+        .category-title {
+            font-weight: 700;
+            color: #243b6b;
+        }
+
+        @media (max-width: 767px) {
+            .product-card img {
+                height: 210px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid px-3 px-lg-4">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <span class="brand-icon"><i class="bi bi-bag-heart-fill"></i></span>
+                My Website
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="#"><i class="bi bi-house-door me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="#"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="#"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Store banner image -->
+    <section class="container-fluid px-3 px-lg-4 mt-4">
+        <div class="store-banner rounded-4 overflow-hidden position-relative">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=85"
+                 alt="Modern clothing and accessories store"
+                 class="w-100 store-banner-img">
+            <div class="store-banner-text">
+                <span class="badge bg-light text-primary mb-2">NEW COLLECTION</span>
+                <h2 class="fw-bold text-white">Find your everyday style</h2>
+                <p class="text-white mb-0">Explore watches, shoes, headphones and more.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main content -->
+    <main class="container-fluid px-3 px-lg-4 mt-4">
+        <div class="row g-4">
+
+            <!-- Categories -->
+            <aside class="col-lg-2 col-md-3">
+                <div class="bg-white rounded-3 border p-3 shadow-sm">
+                    <h5 class="category-title mb-3">
+                        <i class="bi bi-grid-fill me-2"></i>Categories
+                    </h5>
+
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><i class="bi bi-phone"></i>Electronics</li>
+                        <li class="list-group-item"><i class="bi bi-person-standing"></i>Dresses</li>
+                        <li class="list-group-item"><i class="bi bi-gem"></i>Accessories</li>
+                        <li class="list-group-item"><i class="bi bi-shoe"></i>Shoes</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Products -->
+            <section class="col-lg-10 col-md-9">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                    <div>
+                        <h3 class="page-heading mb-1">Our Products</h3>
+                        <p class="text-secondary mb-0">Choose your favourite products.</p>
+                    </div>
+                    <span class="badge rounded-pill text-bg-light border px-3 py-2">
+                        <i class="bi bi-stars me-1"></i>Featured collection
+                    </span>
+                </div>
+
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3">
+
+                    <div class="col">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85"
+                                class="card-img-top" loading="lazy" alt="Wrist watch">
+                            <div class="card-body">
+                                <h5 class="product-name">Watch</h5>
+                                <p class="price mb-3">₹999</p>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-cart btn-sm flex-fill"><i class="bi bi-cart-plus me-1"></i>Add to Cart</button>
+                                    <button class="btn btn-buy btn-sm flex-fill"><i class="bi bi-bag-check me-1"></i>Buy Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85"
+                                class="card-img-top" loading="lazy" alt="Red sports shoes">
+                            <div class="card-body">
+                                <h5 class="product-name">Shoes</h5>
+                                <p class="price mb-3">₹1499</p>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-cart btn-sm flex-fill"><i class="bi bi-cart-plus me-1"></i>Add to Cart</button>
+                                    <button class="btn btn-buy btn-sm flex-fill"><i class="bi bi-bag-check me-1"></i>Buy Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85"
+                                class="card-img-top" loading="lazy" alt="Headphones">
+                            <div class="card-body">
+                                <h5 class="product-name">Headphones</h5>
+                                <p class="price mb-3">₹799</p>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-cart btn-sm flex-fill"><i class="bi bi-cart-plus me-1"></i>Add to Cart</button>
+                                    <button class="btn btn-buy btn-sm flex-fill"><i class="bi bi-bag-check me-1"></i>Buy Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85"
+                                class="card-img-top" loading="lazy" alt="Hand bag">
+                            <div class="card-body">
+                                <h5 class="product-name">Hand Bag</h5>
+                                <p class="price mb-3">₹599</p>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-cart btn-sm flex-fill"><i class="bi bi-cart-plus me-1"></i>Add to Cart</button>
+                                    <button class="btn btn-buy btn-sm flex-fill"><i class="bi bi-bag-check me-1"></i>Buy Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="text-center text-secondary py-4 mt-5">
+        <small>© 2026 My Website. Simple shopping page design.</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
